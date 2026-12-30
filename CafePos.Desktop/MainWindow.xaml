@@ -1,0 +1,106 @@
+﻿<Window x:Class="CafePos.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:CafePos.Desktop.Views"
+        Title="Roast &amp; Cream — Kafe &amp; Restoran POS Sistemi"
+        Height="840" Width="1360" MinHeight="700" MinWidth="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource CreamBgBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SOL NAVİGASYON (Koyu Espresso) -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBgBrush}" Padding="16,22,16,18">
+            <DockPanel LastChildFill="False">
+                <!-- Marka Başlığı -->
+                <StackPanel DockPanel.Dock="Top" Margin="6,0,6,26">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="{StaticResource CaramelAccentBrush}" Width="40" Height="40" CornerRadius="10" Margin="0,0,12,0">
+                            <TextBlock Text="☕" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="ROAST &amp; CREAM" Foreground="White" FontSize="15.5" FontWeight="Bold"/>
+                            <TextBlock Text="Kafe POS Otomasyonu" Foreground="#D4BFB0" FontSize="11.5"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Menü Butonları -->
+                <StackPanel DockPanel.Dock="Top">
+                    <Button x:Name="BtnNavTables" Style="{StaticResource NavButtonStyle}" Background="{StaticResource CaramelAccentBrush}" Click="NavTables_Click">
+                        <TextBlock Text="🪑   Masalar &amp; Sipariş"/>
+                    </Button>
+
+                    <Button x:Name="BtnNavKitchen" Style="{StaticResource NavButtonStyle}" Click="NavKitchen_Click">
+                        <DockPanel Width="186">
+                            <TextBlock Text="👨‍🍳   Mutfak Ekranı" VerticalAlignment="Center"/>
+                            <Border x:Name="KitchenBadgeBorder" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                    Background="{StaticResource TerracottaRedBrush}" CornerRadius="10" Padding="7,2" Visibility="Collapsed">
+                                <TextBlock x:Name="TxtKitchenBadge" Text="0" Foreground="White" FontSize="11.5" FontWeight="Bold"/>
+                            </Border>
+                        </DockPanel>
+                    </Button>
+
+                    <Button x:Name="BtnNavReports" Style="{StaticResource NavButtonStyle}" Click="NavReports_Click">
+                        <TextBlock Text="📊   Günlük Ciro &amp; Rapor"/>
+                    </Button>
+
+                    <Button x:Name="BtnNavMenu" Style="{StaticResource NavButtonStyle}" Click="NavMenu_Click">
+                        <TextBlock Text="📋   Menü Yönetimi"/>
+                    </Button>
+                </StackPanel>
+
+                <!-- Alt Kısım: Ayrı Mutfak Penceresi + MSSQL Durumu -->
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Button Content="🖥  Mutfak Ekranını Ayrı Aç" Style="{StaticResource SecondaryButtonStyle}"
+                            Background="#523630" Foreground="White" BorderBrush="#6D4C41"
+                            Margin="0,0,0,14" Click="BtnOpenKitchenWindow_Click"/>
+
+                    <Border Background="#2D1B18" CornerRadius="10" Padding="12,10">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="8" Height="8" Fill="#4CAF50" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="MSSQL Bağlı" Foreground="#E8D8C8" FontSize="12" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtDbInfo" Text=".\SQLEXPRESS · CafePosDb" Foreground="#A99282" FontSize="11" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- SAĞ ANA İÇERİK ALANI -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="66"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Üst Bilgi Çubuğu -->
+            <Border Grid.Row="0" Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="24,0">
+                <DockPanel>
+                    <StackPanel VerticalAlignment="Center" DockPanel.Dock="Left">
+                        <TextBlock x:Name="TxtPageTitle" Text="Masalar &amp; Hızlı Sipariş" FontSize="20" FontWeight="Bold" Foreground="{StaticResource EspressoTextBrush}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtClock" Text="30 Aralık 2026 · 14:00:00" FontSize="13.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource RoastMutedBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <Button Content="↻ Yenile" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Click="BtnGlobalRefresh_Click"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Sayfa İçerikleri -->
+            <Grid Grid.Row="1">
+                <views:TablesPosView x:Name="ViewTables" Visibility="Visible"/>
+                <views:KitchenView x:Name="ViewKitchen" Visibility="Collapsed"/>
+                <views:ReportsView x:Name="ViewReports" Visibility="Collapsed"/>
+                <views:MenuManagementView x:Name="ViewMenu" Visibility="Collapsed"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

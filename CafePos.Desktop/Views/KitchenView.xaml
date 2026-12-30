@@ -1,0 +1,46 @@
+<UserControl x:Class="CafePos.Desktop.Views.KitchenView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource CreamBgBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Üst Özet Çubuğu -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                <Border Background="{StaticResource TerracottaLightBrush}" CornerRadius="10" Padding="12,6" Margin="0,0,10,0">
+                    <TextBlock x:Name="TxtPendingBadge" Text="🔴 Bekleyen: 0" FontWeight="SemiBold" Foreground="{StaticResource TerracottaRedBrush}"/>
+                </Border>
+                <Border Background="{StaticResource AmberLightBrush}" CornerRadius="10" Padding="12,6" Margin="0,0,10,0">
+                    <TextBlock x:Name="TxtPreparingBadge" Text="🟠 Hazırlanan: 0" FontWeight="SemiBold" Foreground="{StaticResource AmberGoldBrush}"/>
+                </Border>
+                <Border Background="{StaticResource SageLightBrush}" CornerRadius="10" Padding="12,6">
+                    <TextBlock x:Name="TxtReadyBadge" Text="🟢 Hazır: 0" FontWeight="SemiBold" Foreground="{StaticResource SageGreenBrush}"/>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                <TextBlock x:Name="TxtLastSync" Text="Canlı Senkronizasyon Aktif" VerticalAlignment="Center" Foreground="{StaticResource RoastMutedBrush}" FontSize="12.5" Margin="0,0,12,0"/>
+                <Button Content="↻ Şimdi Yenile" Style="{StaticResource SecondaryButtonStyle}" Click="BtnRefresh_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Mutfak Fiş Kartları -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <WrapPanel x:Name="TicketsPanel" Orientation="Horizontal"/>
+                <Border x:Name="EmptyStatePanel" Style="{StaticResource CafeCardStyle}" Padding="40"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="👨‍🍳" FontSize="48" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Mutfakta bekleyen sipariş yok" FontSize="18" FontWeight="Bold" Foreground="{StaticResource EspressoTextBrush}" Margin="0,12,0,4" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Masalardan yeni sipariş girildiğinde burada anında görünecektir." FontSize="13.5" Foreground="{StaticResource RoastMutedBrush}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,82 @@
+<UserControl x:Class="CafePos.Desktop.Views.MenuManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource CreamBgBrush}">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sol: Ürün Listesi -->
+        <Border Grid.Column="0" Style="{StaticResource CafeCardStyle}" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                    <TextBlock Text="📋 Menü Ürünleri" FontSize="18" FontWeight="Bold" Foreground="{StaticResource EspressoTextBrush}" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                        <ComboBox x:Name="CmbFilterCategory" Width="180" Height="34" VerticalContentAlignment="Center"
+                                  DisplayMemberPath="Name" SelectionChanged="CmbFilterCategory_SelectionChanged"/>
+                        <Button Content="+ Yeni Ürün" Style="{StaticResource PrimaryButtonStyle}" Margin="10,0,0,0" Padding="14,7" Click="BtnNewProduct_Click"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <DataGrid x:Name="DgProducts" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                          SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          Background="Transparent" BorderThickness="0" RowHeight="38"
+                          HorizontalGridLinesBrush="{StaticResource LatteSurfaceBrush}"
+                          SelectionChanged="DgProducts_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="İkon" Binding="{Binding Icon}" Width="52"/>
+                        <DataGridTextColumn Header="Ürün Adı" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Kategori" Binding="{Binding CategoryName}" Width="140"/>
+                        <DataGridTextColumn Header="Fiyat" Binding="{Binding Price, StringFormat='{}{0:N2} ₺'}" Width="105"/>
+                        <DataGridCheckBoxColumn Header="Aktif" Binding="{Binding IsActive}" Width="65"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Sağ: Ürün Ekle / Düzenle Formu -->
+        <Border Grid.Column="2" Style="{StaticResource CafeCardStyle}" Padding="20" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock x:Name="TxtFormTitle" Text="Yeni Ürün Ekle" FontSize="17" FontWeight="Bold" Foreground="{StaticResource EspressoTextBrush}" Margin="0,0,0,16"/>
+
+                <TextBlock Text="Kategori" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource RoastMutedBrush}" Margin="0,0,0,4"/>
+                <ComboBox x:Name="CmbCategory" Height="36" VerticalContentAlignment="Center" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Ürün Adı" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource RoastMutedBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtName" Style="{StaticResource CafeTextBoxStyle}" Margin="0,0,0,12"/>
+
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="90"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Fiyat (₺)" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource RoastMutedBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtPrice" Style="{StaticResource CafeTextBoxStyle}" HorizontalContentAlignment="Right"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="İkon" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource RoastMutedBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtIcon" Style="{StaticResource CafeTextBoxStyle}" Text="☕" HorizontalContentAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <CheckBox x:Name="ChkActive" Content="Menüde aktif (satışa açık)" IsChecked="True" FontSize="13" Foreground="{StaticResource EspressoTextBrush}" Margin="0,4,0,8"/>
+                <CheckBox x:Name="ChkSendToKitchen" Content="Mutfak ekranına (KDS) gönder" IsChecked="True" FontSize="13" Foreground="{StaticResource EspressoTextBrush}" Margin="0,0,0,18"/>
+
+                <Button x:Name="BtnSave" Content="💾 Kaydet" Style="{StaticResource SuccessButtonStyle}" Click="BtnSave_Click"/>
+                <Button Content="Formu Temizle" Style="{StaticResource SecondaryButtonStyle}" Margin="0,8,0,0" Click="BtnNewProduct_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

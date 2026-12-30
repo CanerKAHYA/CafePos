@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CafePos.Business/CafePos.Business.csproj" />
+  <Project Path="CafePos.DataAccess/CafePos.DataAccess.csproj" />
+  <Project Path="CafePos.Desktop/CafePos.Desktop.csproj" />
+  <Project Path="CafePos.Entities/CafePos.Entities.csproj" />
+</Solution>

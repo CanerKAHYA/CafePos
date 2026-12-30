@@ -1,0 +1,197 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Sıcak Kafe (Kahve & Krem) Renk Paleti -->
+    <Color x:Key="CreamBgColor">#FBF7F2</Color>
+    <Color x:Key="LatteSurfaceColor">#F3EAE0</Color>
+    <Color x:Key="CardBgColor">#FFFFFF</Color>
+    <Color x:Key="CardBorderColor">#E7DACB</Color>
+    <Color x:Key="SidebarBgColor">#3E2723</Color>
+    <Color x:Key="SidebarHoverColor">#523630</Color>
+    <Color x:Key="EspressoTextColor">#2C1B18</Color>
+    <Color x:Key="RoastMutedColor">#7B6155</Color>
+    <Color x:Key="CaramelAccentColor">#C67C4E</Color>
+    <Color x:Key="CaramelHoverColor">#B36B3E</Color>
+    <Color x:Key="RoastDarkColor">#5D4037</Color>
+    <Color x:Key="SageGreenColor">#3E7C59</Color>
+    <Color x:Key="SageLightColor">#E7F3EC</Color>
+    <Color x:Key="AmberGoldColor">#D48806</Color>
+    <Color x:Key="AmberLightColor">#FFF4DF</Color>
+    <Color x:Key="TerracottaRedColor">#C84B31</Color>
+    <Color x:Key="TerracottaLightColor">#FDECE8</Color>
+
+    <SolidColorBrush x:Key="CreamBgBrush" Color="{StaticResource CreamBgColor}"/>
+    <SolidColorBrush x:Key="LatteSurfaceBrush" Color="{StaticResource LatteSurfaceColor}"/>
+    <SolidColorBrush x:Key="CardBgBrush" Color="{StaticResource CardBgColor}"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="{StaticResource CardBorderColor}"/>
+    <SolidColorBrush x:Key="SidebarBgBrush" Color="{StaticResource SidebarBgColor}"/>
+    <SolidColorBrush x:Key="SidebarHoverBrush" Color="{StaticResource SidebarHoverColor}"/>
+    <SolidColorBrush x:Key="EspressoTextBrush" Color="{StaticResource EspressoTextColor}"/>
+    <SolidColorBrush x:Key="RoastMutedBrush" Color="{StaticResource RoastMutedColor}"/>
+    <SolidColorBrush x:Key="CaramelAccentBrush" Color="{StaticResource CaramelAccentColor}"/>
+    <SolidColorBrush x:Key="CaramelHoverBrush" Color="{StaticResource CaramelHoverColor}"/>
+    <SolidColorBrush x:Key="RoastDarkBrush" Color="{StaticResource RoastDarkColor}"/>
+    <SolidColorBrush x:Key="SageGreenBrush" Color="{StaticResource SageGreenColor}"/>
+    <SolidColorBrush x:Key="SageLightBrush" Color="{StaticResource SageLightColor}"/>
+    <SolidColorBrush x:Key="AmberGoldBrush" Color="{StaticResource AmberGoldColor}"/>
+    <SolidColorBrush x:Key="AmberLightBrush" Color="{StaticResource AmberLightColor}"/>
+    <SolidColorBrush x:Key="TerracottaRedBrush" Color="{StaticResource TerracottaRedColor}"/>
+    <SolidColorBrush x:Key="TerracottaLightBrush" Color="{StaticResource TerracottaLightColor}"/>
+
+    <!-- Kart Gölgesi -->
+    <DropShadowEffect x:Key="SoftCardShadow" BlurRadius="14" ShadowDepth="2" Direction="270" Color="#4A2C2A" Opacity="0.08"/>
+
+    <!-- Ana Buton (Karamel) -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource CaramelAccentBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource CaramelHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- İkincil Buton (Krem / Kahve Çerçeveli) -->
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource CardBgBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource EspressoTextBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource LatteSurfaceBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Yeşil Başarı Butonu -->
+    <Style x:Key="SuccessButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource SageGreenBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#316548"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Kırmızı İptal/Uyarı Butonu -->
+    <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource TerracottaLightBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TerracottaRedBrush}"/>
+        <Setter Property="BorderBrush" Value="#F3C5BC"/>
+    </Style>
+
+    <!-- Sol Menü Navigasyon Butonu -->
+    <Style x:Key="NavButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#EFE4DA"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="16,13"/>
+        <Setter Property="Margin" Value="0,3"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource SidebarHoverBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Metin Kutusu -->
+    <Style x:Key="CafeTextBoxStyle" TargetType="TextBox">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="{StaticResource EspressoTextBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="2"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource CaramelAccentBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Kart Border -->
+    <Style x:Key="CafeCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CardBgBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Effect" Value="{StaticResource SoftCardShadow}"/>
+    </Style>
+
+</ResourceDictionary>
